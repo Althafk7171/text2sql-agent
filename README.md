@@ -71,7 +71,7 @@ The app writes every question to a `query_log` table (SQL, success, attempts, la
 
 ## Limitations
 
-- 58 development questions and 10 held-out questions, all written by me for one dataset.
+- 58 development questions and 10 held-out questions for one dataset. The questions and reference SQL were drafted with an AI assistant and reviewed by me. 4 of the 10 held-out questions started as my own.
 - One model, on a free tier. Results will differ with another model.
 - Olist is a clean dataset once renamed. Real company databases are larger and messier.
 - Execution accuracy only. Correct answers with different column names or extra columns need the lenient scorer.
