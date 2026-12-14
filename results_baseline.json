@@ -1,0 +1,420 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "How many orders are in the database?",
+    "generated_sql": "SELECT count(*) FROM orders;",
+    "status": "pass"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "How many customers are from the state SP?",
+    "generated_sql": "SELECT count(*) FROM customers WHERE customer_state = 'SP';",
+    "status": "pass"
+  },
+  {
+    "id": 3,
+    "difficulty": "easy",
+    "question": "How many sellers are there?",
+    "generated_sql": "SELECT count(*) FROM sellers;",
+    "status": "pass"
+  },
+  {
+    "id": 4,
+    "difficulty": "easy",
+    "question": "How many distinct product categories exist in the products table?",
+    "generated_sql": "SELECT count(DISTINCT product_category_name) FROM products;",
+    "status": "pass"
+  },
+  {
+    "id": 5,
+    "difficulty": "easy",
+    "question": "How many orders were canceled?",
+    "generated_sql": "SELECT count(*) FROM orders WHERE order_status = 'canceled';",
+    "status": "pass"
+  },
+  {
+    "id": 6,
+    "difficulty": "easy",
+    "question": "What is the average review score?",
+    "generated_sql": "SELECT AVG(review_score) FROM order_reviews;",
+    "status": "pass"
+  },
+  {
+    "id": 7,
+    "difficulty": "easy",
+    "question": "How many reviews have a score of 5?",
+    "generated_sql": "SELECT count(*) FROM order_reviews WHERE review_score = 5;",
+    "status": "pass"
+  },
+  {
+    "id": 8,
+    "difficulty": "easy",
+    "question": "What is the highest item price in the database?",
+    "generated_sql": "SELECT max(price) FROM order_items;",
+    "status": "pass"
+  },
+  {
+    "id": 9,
+    "difficulty": "easy",
+    "question": "How many payments were made by boleto?",
+    "generated_sql": "SELECT count(*) FROM order_payments WHERE payment_type = 'boleto';",
+    "status": "pass"
+  },
+  {
+    "id": 10,
+    "difficulty": "easy",
+    "question": "How many unique people (not customer ids) are in the customers table?",
+    "generated_sql": "SELECT count(DISTINCT customer_unique_id) FROM customers;",
+    "status": "pass"
+  },
+  {
+    "id": 11,
+    "difficulty": "easy",
+    "question": "How many sellers are located in the state SP?",
+    "generated_sql": "SELECT count(*) FROM sellers WHERE seller_state = 'SP';",
+    "status": "pass"
+  },
+  {
+    "id": 12,
+    "difficulty": "easy",
+    "question": "What is the average number of payment installments?",
+    "generated_sql": "SELECT avg(payment_installments) FROM order_payments",
+    "status": "pass"
+  },
+  {
+    "id": 13,
+    "difficulty": "easy",
+    "question": "How many products have no category?",
+    "generated_sql": "SELECT count(*) FROM products WHERE product_category_name IS NULL;",
+    "status": "pass"
+  },
+  {
+    "id": 14,
+    "difficulty": "easy",
+    "question": "List all distinct order statuses in alphabetical order.",
+    "generated_sql": "SELECT DISTINCT order_status\nFROM orders\nORDER BY order_status ASC;",
+    "status": "pass"
+  },
+  {
+    "id": 15,
+    "difficulty": "easy",
+    "question": "How many orders were placed in 2017?",
+    "generated_sql": "SELECT count(*) FROM orders WHERE extract(year from order_purchase_timestamp) = 2017;",
+    "status": "pass"
+  },
+  {
+    "id": 16,
+    "difficulty": "medium",
+    "question": "Which 5 states have the most customers, and how many?",
+    "generated_sql": "SELECT customer_state, COUNT(customer_id) AS customer_count\nFROM customers\nGROUP BY customer_state\nORDER BY customer_count DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 17,
+    "difficulty": "medium",
+    "question": "What are the top 5 product categories by number of items sold? Use English category names.",
+    "generated_sql": "SELECT \n    COALESCE(t.product_category_name_english, p.product_category_name) AS product_category_name_english,\n    COUNT(oi.order_item_id) AS items_sold\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nLEFT JOIN category_translation t ON p.product_category_name = t.product_category_name\nGROUP BY COALESCE(t.product_category_name_english, p.product_category_name)\nORDER BY items_sold DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 18,
+    "difficulty": "medium",
+    "question": "What is the total item sales value (sum of item prices) for delivered orders?",
+    "generated_sql": "SELECT sum(oi.price) \nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.order_status = 'delivered';",
+    "status": "pass"
+  },
+  {
+    "id": 19,
+    "difficulty": "medium",
+    "question": "How many distinct orders were paid with each payment type?",
+    "generated_sql": "SELECT payment_type, COUNT(DISTINCT order_id) AS distinct_orders_count\nFROM order_payments\nGROUP BY payment_type;",
+    "status": "pass"
+  },
+  {
+    "id": 20,
+    "difficulty": "medium",
+    "question": "Who are the top 5 sellers by total item sales value?",
+    "generated_sql": "SELECT seller_id, SUM(price) AS total_sales\nFROM order_items\nGROUP BY seller_id\nORDER BY total_sales DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 21,
+    "difficulty": "medium",
+    "question": "What is the average review score by customer state, highest first?",
+    "generated_sql": "SELECT \n    c.customer_state,\n    AVG(r.review_score) AS average_review_score\nFROM \n    customers c\nJOIN \n    orders o ON c.customer_id = o.customer_id\nJOIN \n    order_reviews r ON o.order_id = r.order_id\nGROUP BY \n    c.customer_state\nORDER BY \n    average_review_score DESC;",
+    "status": "pass"
+  },
+  {
+    "id": 22,
+    "difficulty": "medium",
+    "question": "Which 5 product categories (English names) have the highest average item price?",
+    "generated_sql": "SELECT \n    COALESCE(ct.product_category_name_english, p.product_category_name) AS product_category_name_english,\n    AVG(oi.price) AS average_item_price\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nLEFT JOIN category_translation ct ON p.product_category_name = ct.product_category_name\nGROUP BY COALESCE(ct.product_category_name_english, p.product_category_name)\nORDER BY average_item_price DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 23,
+    "difficulty": "medium",
+    "question": "How many orders were placed in each month of 2017?",
+    "generated_sql": "SELECT \n    EXTRACT(MONTH FROM order_purchase_timestamp) AS month,\n    COUNT(order_id) AS order_count\nFROM \n    orders\nWHERE \n    EXTRACT(YEAR FROM order_purchase_timestamp) = 2017\nGROUP BY \n    EXTRACT(MONTH FROM order_purchase_timestamp)\nORDER BY \n    month;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 24,
+    "difficulty": "medium",
+    "question": "Which 3 states have the most sellers?",
+    "generated_sql": "SELECT seller_state\nFROM sellers\nGROUP BY seller_state\nORDER BY count(*) DESC\nLIMIT 3;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 25,
+    "difficulty": "medium",
+    "question": "Which 5 customer states have the highest average freight value per item?",
+    "generated_sql": "SELECT \n    c.customer_state,\n    AVG(oi.freight_value) AS avg_freight_value\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nGROUP BY c.customer_state\nORDER BY avg_freight_value DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 26,
+    "difficulty": "medium",
+    "question": "How many orders contain more than one item?",
+    "generated_sql": "SELECT count(*) FROM (SELECT order_id FROM order_items GROUP BY order_id HAVING count(order_item_id) > 1) t;",
+    "status": "pass"
+  },
+  {
+    "id": 27,
+    "difficulty": "medium",
+    "question": "What is the average payment value for each payment type?",
+    "generated_sql": "SELECT payment_type, AVG(payment_value) AS average_payment_value\nFROM order_payments\nGROUP BY payment_type;",
+    "status": "pass"
+  },
+  {
+    "id": 28,
+    "difficulty": "medium",
+    "question": "Which 5 customer states have the most delivered orders?",
+    "generated_sql": "SELECT \n    c.customer_state, \n    COUNT(o.order_id) AS delivered_orders_count\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE o.order_status = 'delivered'\nGROUP BY c.customer_state\nORDER BY delivered_orders_count DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 29,
+    "difficulty": "medium",
+    "question": "Which 5 product categories (English names) have the most distinct products?",
+    "generated_sql": "SELECT \n    t.product_category_name_english,\n    COUNT(DISTINCT p.product_id) AS distinct_products_count\nFROM \n    products p\nJOIN \n    category_translation t ON p.product_category_name = t.product_category_name\nGROUP BY \n    t.product_category_name_english\nORDER BY \n    distinct_products_count DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 30,
+    "difficulty": "medium",
+    "question": "What is the total payment value across all payments?",
+    "generated_sql": "SELECT sum(payment_value) FROM order_payments;",
+    "status": "pass"
+  },
+  {
+    "id": 31,
+    "difficulty": "medium",
+    "question": "What is the average number of items per order?",
+    "generated_sql": "SELECT AVG(item_count) FROM (\n    SELECT COUNT(order_item_id) AS item_count\n    FROM order_items\n    GROUP BY order_id\n) t;",
+    "status": "pass"
+  },
+  {
+    "id": 32,
+    "difficulty": "medium",
+    "question": "Which payment type has the highest total payment value?",
+    "generated_sql": "SELECT payment_type\nFROM order_payments\nGROUP BY payment_type\nORDER BY SUM(payment_value) DESC\nLIMIT 1;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 33,
+    "difficulty": "medium",
+    "question": "How many unique customers placed more than one order?",
+    "generated_sql": "SELECT count(*) FROM (\n  SELECT c.customer_unique_id\n  FROM orders o\n  JOIN customers c ON o.customer_id = c.customer_id\n  GROUP BY c.customer_unique_id\n  HAVING count(o.order_id) > 1\n) t",
+    "status": "pass"
+  },
+  {
+    "id": 34,
+    "difficulty": "medium",
+    "question": "Which 5 cities have the most customers?",
+    "generated_sql": "SELECT customer_city, COUNT(customer_id) AS customer_count\nFROM customers\nGROUP BY customer_city\nORDER BY customer_count DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 35,
+    "difficulty": "medium",
+    "question": "What is the total freight value for orders placed in 2018?",
+    "generated_sql": "SELECT sum(t1.freight_value) FROM order_items AS t1 INNER JOIN orders AS t2 ON t1.order_id = t2.order_id WHERE date_part('year', t2.order_purchase_timestamp) = 2018;",
+    "status": "pass"
+  },
+  {
+    "id": 36,
+    "difficulty": "hard",
+    "question": "What is the average delivery time in days (purchase to customer delivery) for delivered orders, by customer state? Show the 5 slowest states.",
+    "generated_sql": "SELECT \n    c.customer_state,\n    AVG(EXTRACT(EPOCH FROM (o.order_delivered_customer_date - o.order_purchase_timestamp)) / 86400) AS avg_delivery_days\nFROM orders o\nJOIN customers c ON o.customer_id = c.customer_id\nWHERE o.order_status = 'delivered'\n  AND o.order_delivered_customer_date IS NOT NULL\n  AND o.order_purchase_timestamp IS NOT NULL\nGROUP BY c.customer_state\nORDER BY avg_delivery_days DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 37,
+    "difficulty": "hard",
+    "question": "What percentage of delivered orders arrived later than the estimated delivery date?",
+    "generated_sql": "SELECT \n    ROUND(\n        100.0 * SUM(CASE WHEN order_delivered_customer_date > order_estimated_delivery_date THEN 1 ELSE 0 END) / COUNT(*),\n        2\n    ) AS percentage_late_orders\nFROM orders\nWHERE order_status = 'delivered'\n  AND order_delivered_customer_date IS NOT NULL\n  AND order_estimated_delivery_date IS NOT NULL;",
+    "status": "pass"
+  },
+  {
+    "id": 38,
+    "difficulty": "hard",
+    "question": "For delivered orders in 2017, what was the item sales revenue each month and the change versus the previous month?",
+    "generated_sql": "WITH monthly_sales AS (\n    SELECT \n        DATE_TRUNC('month', o.order_purchase_timestamp) AS month,\n        SUM(oi.price) AS sales_revenue\n    FROM orders o\n    JOIN order_items oi ON o.order_id = oi.order_id\n    WHERE o.order_status = 'delivered'\n      AND o.order_purchase_timestamp >= '2017-01-01'\n      AND o.order_purchase_timestamp < '2018-01-01'\n    GROUP BY DATE_TRUNC('month', o.order_purchase_timestamp)\n)\nSELECT \n    TO_CHAR(month, 'YYYY-MM') AS month,\n    sales_revenue,\n    sales_revenue - LAG(sales_revenue) OVER (ORDER BY month) AS revenue_change_vs_previous_month\nFROM monthly_sales\nORDER BY month;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 39,
+    "difficulty": "hard",
+    "question": "Who is the top seller by total item sales value in each seller state?",
+    "generated_sql": "SELECT seller_state, seller_id, total_sales\nFROM (\n    SELECT \n        s.seller_state,\n        s.seller_id,\n        SUM(oi.price) AS total_sales,\n        RANK() OVER (PARTITION BY s.seller_state ORDER BY SUM(oi.price) DESC) as rnk\n    FROM sellers s\n    JOIN order_items oi ON s.seller_id = oi.seller_id\n    GROUP BY s.seller_state, s.seller_id\n) ranked_sellers\nWHERE rnk = 1;",
+    "status": "pass"
+  },
+  {
+    "id": 40,
+    "difficulty": "hard",
+    "question": "How many unique customers have spent more than 1000 in total payment value?",
+    "generated_sql": "SELECT count(DISTINCT c.customer_unique_id) \nFROM customers c \nJOIN orders o ON c.customer_id = o.customer_id \nJOIN order_payments p ON o.order_id = p.order_id \nGROUP BY c.customer_unique_id \nHAVING sum(p.payment_value) > 1000;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 41,
+    "difficulty": "hard",
+    "question": "Which month had the highest number of orders placed, and how many?",
+    "generated_sql": "SELECT \n    TO_CHAR(order_purchase_timestamp, 'YYYY-MM') AS order_month, \n    COUNT(order_id) AS order_count\nFROM \n    orders\nGROUP BY \n    TO_CHAR(order_purchase_timestamp, 'YYYY-MM')\nORDER BY \n    order_count DESC\nLIMIT 1;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 42,
+    "difficulty": "hard",
+    "question": "What is the average total payment value per order?",
+    "generated_sql": "SELECT AVG(order_total) FROM (SELECT order_id, SUM(payment_value) AS order_total FROM order_payments GROUP BY order_id) t;",
+    "status": "pass"
+  },
+  {
+    "id": 43,
+    "difficulty": "hard",
+    "question": "What percentage of orders had at least one credit card payment?",
+    "generated_sql": "SELECT \n    ROUND(\n        100.0 * COUNT(DISTINCT CASE WHEN payment_type = 'credit_card' THEN order_id END) / COUNT(DISTINCT order_id),\n        2\n    ) AS percentage_credit_card_orders\nFROM order_payments;",
+    "status": "pass"
+  },
+  {
+    "id": 44,
+    "difficulty": "hard",
+    "question": "Which product categories (English names) have an average review score below 3.5, counting only categories with at least 100 reviews?",
+    "generated_sql": "SELECT \n    COALESCE(ct.product_category_name_english, p.product_category_name) AS product_category_name_english\nFROM order_reviews r\nJOIN order_items oi ON r.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nLEFT JOIN category_translation ct ON p.product_category_name = ct.product_category_name\nWHERE p.product_category_name IS NOT NULL\nGROUP BY COALESCE(ct.product_category_name_english, p.product_category_name)\nHAVING COUNT(r.review_id) >= 100 \n   AND AVG(r.review_score) < 3.5;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 45,
+    "difficulty": "hard",
+    "question": "Show the number of orders per month and the running total of orders over time.",
+    "generated_sql": "SELECT \n    TO_CHAR(order_purchase_timestamp, 'YYYY-MM') AS month,\n    COUNT(order_id) AS orders_count,\n    SUM(COUNT(order_id)) OVER (ORDER BY TO_CHAR(order_purchase_timestamp, 'YYYY-MM')) AS running_total\nFROM \n    orders\nWHERE \n    order_purchase_timestamp IS NOT NULL\nGROUP BY \n    TO_CHAR(order_purchase_timestamp, 'YYYY-MM')\nORDER BY \n    month;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 46,
+    "difficulty": "hard",
+    "question": "How many sellers have sold items from at least 5 different product categories?",
+    "generated_sql": "SELECT count(*) FROM (\n  SELECT oi.seller_id\n  FROM order_items oi\n  JOIN products p ON oi.product_id = p.product_id\n  WHERE p.product_category_name IS NOT NULL\n  GROUP BY oi.seller_id\n  HAVING count(DISTINCT p.product_category_name) >= 5\n) AS t;",
+    "status": "pass"
+  },
+  {
+    "id": 47,
+    "difficulty": "hard",
+    "question": "How many delivered orders arrived at least 10 days after the estimated delivery date?",
+    "generated_sql": "SELECT count(*) \nFROM orders \nWHERE order_status = 'delivered' \n  AND order_delivered_customer_date IS NOT NULL \n  AND order_estimated_delivery_date IS NOT NULL \n  AND order_delivered_customer_date >= order_estimated_delivery_date + INTERVAL '10 days';",
+    "status": "pass"
+  },
+  {
+    "id": 48,
+    "difficulty": "hard",
+    "question": "What share of all orders does each of the top 5 customer states account for, as a percentage?",
+    "generated_sql": "SELECT \n    c.customer_state,\n    ROUND(COUNT(DISTINCT o.order_id) * 100.0 / (SELECT COUNT(DISTINCT order_id) FROM orders), 2) AS order_share_percentage\nFROM \n    orders o\nJOIN \n    customers c ON o.customer_id = c.customer_id\nGROUP BY \n    c.customer_state\nORDER BY \n    order_share_percentage DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 49,
+    "difficulty": "hard",
+    "question": "How many unique customers placed orders in both 2017 and 2018?",
+    "generated_sql": "SELECT count(DISTINCT c.customer_unique_id)\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE EXTRACT(YEAR FROM o.order_purchase_timestamp) IN (2017, 2018)\nGROUP BY c.customer_unique_id\nHAVING COUNT(DISTINCT EXTRACT(YEAR FROM o.order_purchase_timestamp)) = 2;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 50,
+    "difficulty": "hard",
+    "question": "How many delivered orders were both late (after the estimated date) and received a 1-star review?",
+    "generated_sql": "SELECT count(DISTINCT o.order_id)\nFROM orders o\nJOIN order_reviews r ON o.order_id = r.order_id\nWHERE o.order_status = 'delivered'\n  AND o.order_delivered_customer_date > o.order_estimated_delivery_date\n  AND r.review_score = 1;",
+    "status": "pass"
+  },
+  {
+    "id": 51,
+    "difficulty": "tricky",
+    "question": "What was our revenue last month?",
+    "status": "skipped"
+  },
+  {
+    "id": 52,
+    "difficulty": "tricky",
+    "question": "How many orders did we get yesterday?",
+    "status": "skipped"
+  },
+  {
+    "id": 53,
+    "difficulty": "tricky",
+    "question": "What is the total revenue including shipping for delivered orders?",
+    "generated_sql": "SELECT sum(oi.price + oi.freight_value) AS total_revenue\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.order_status = 'delivered';",
+    "status": "pass"
+  },
+  {
+    "id": 54,
+    "difficulty": "tricky",
+    "question": "On average, how many orders does each unique customer place?",
+    "generated_sql": "SELECT AVG(order_count) AS avg_orders_per_customer\nFROM (\n    SELECT c.customer_unique_id, COUNT(o.order_id) AS order_count\n    FROM customers c\n    JOIN orders o ON c.customer_id = o.customer_id\n    GROUP BY c.customer_unique_id\n) subquery;",
+    "status": "pass"
+  },
+  {
+    "id": 55,
+    "difficulty": "tricky",
+    "question": "How many items were sold in orders that were not canceled?",
+    "generated_sql": "SELECT count(*) \nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.order_status <> 'canceled';",
+    "status": "pass"
+  },
+  {
+    "id": 56,
+    "difficulty": "tricky",
+    "question": "Which product category sells the most, by number of items? Use the English name.",
+    "generated_sql": "SELECT \n    COALESCE(ct.product_category_name_english, p.product_category_name) AS product_category_name_english\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nLEFT JOIN category_translation ct ON p.product_category_name = ct.product_category_name\nGROUP BY COALESCE(ct.product_category_name_english, p.product_category_name)\nORDER BY COUNT(oi.order_item_id) DESC\nLIMIT 1;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 57,
+    "difficulty": "tricky",
+    "question": "How many orders have a status other than delivered?",
+    "generated_sql": "SELECT count(*) FROM orders WHERE order_status <> 'delivered';",
+    "status": "pass"
+  },
+  {
+    "id": 58,
+    "difficulty": "tricky",
+    "question": "What is the average price of a product sold?",
+    "generated_sql": "SELECT avg(price) FROM order_items;",
+    "status": "pass"
+  },
+  {
+    "id": 59,
+    "difficulty": "tricky",
+    "question": "How many customers are in the city of Sao Paulo?",
+    "generated_sql": "SELECT count(customer_id) FROM customers WHERE customer_city = 'sao paulo';",
+    "status": "pass"
+  },
+  {
+    "id": 60,
+    "difficulty": "tricky",
+    "question": "How many orders were delivered to customers in December 2017?",
+    "generated_sql": "SELECT count(*) FROM orders WHERE order_status = 'delivered' AND order_delivered_customer_date >= '2017-12-01 00:00:00' AND order_delivered_customer_date < '2018-01-01 00:00:00';",
+    "status": "pass"
+  }
+]

@@ -1,0 +1,420 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "How many orders are in the database?",
+    "generated_sql": "SELECT count(*) FROM t_ord",
+    "status": "pass"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "How many customers are from the state SP?",
+    "generated_sql": "SELECT count(*) FROM t_cust WHERE c_st = 'SP';",
+    "status": "pass"
+  },
+  {
+    "id": 3,
+    "difficulty": "easy",
+    "question": "How many sellers are there?",
+    "generated_sql": "SELECT count(*) FROM t_sel;",
+    "status": "pass"
+  },
+  {
+    "id": 4,
+    "difficulty": "easy",
+    "question": "How many distinct product categories exist in the products table?",
+    "generated_sql": "SELECT count(DISTINCT cat) FROM t_prod",
+    "status": "pass"
+  },
+  {
+    "id": 5,
+    "difficulty": "easy",
+    "question": "How many orders were canceled?",
+    "generated_sql": "SELECT count(*) FROM t_ord WHERE st = 'Cancelled';",
+    "status": "wrong_result"
+  },
+  {
+    "id": 6,
+    "difficulty": "easy",
+    "question": "What is the average review score?",
+    "generated_sql": "SELECT avg(score) FROM t_rev",
+    "status": "pass"
+  },
+  {
+    "id": 7,
+    "difficulty": "easy",
+    "question": "How many reviews have a score of 5?",
+    "generated_sql": "SELECT count(*) FROM t_rev WHERE score = 5;",
+    "status": "pass"
+  },
+  {
+    "id": 8,
+    "difficulty": "easy",
+    "question": "What is the highest item price in the database?",
+    "generated_sql": "SELECT MAX(amt) FROM t_itm;",
+    "status": "pass"
+  },
+  {
+    "id": 9,
+    "difficulty": "easy",
+    "question": "How many payments were made by boleto?",
+    "generated_sql": "SELECT count(*) FROM t_pay WHERE ptype = 'boleto'",
+    "status": "pass"
+  },
+  {
+    "id": 10,
+    "difficulty": "easy",
+    "question": "How many unique people (not customer ids) are in the customers table?",
+    "generated_sql": "SELECT count(DISTINCT uid) FROM t_cust;",
+    "status": "pass"
+  },
+  {
+    "id": 11,
+    "difficulty": "easy",
+    "question": "How many sellers are located in the state SP?",
+    "generated_sql": "SELECT count(*) FROM t_sel WHERE s_st = 'SP'",
+    "status": "pass"
+  },
+  {
+    "id": 12,
+    "difficulty": "easy",
+    "question": "What is the average number of payment installments?",
+    "generated_sql": "SELECT AVG(inst) FROM t_pay;",
+    "status": "pass"
+  },
+  {
+    "id": 13,
+    "difficulty": "easy",
+    "question": "How many products have no category?",
+    "generated_sql": "SELECT count(*) FROM t_prod WHERE cat IS NULL;",
+    "status": "pass"
+  },
+  {
+    "id": 14,
+    "difficulty": "easy",
+    "question": "List all distinct order statuses in alphabetical order.",
+    "generated_sql": "SELECT DISTINCT st FROM t_ord ORDER BY st;",
+    "status": "pass"
+  },
+  {
+    "id": 15,
+    "difficulty": "easy",
+    "question": "How many orders were placed in 2017?",
+    "generated_sql": "SELECT count(*) FROM t_ord WHERE ts1 >= '2017-01-01 00:00:00' AND ts1 < '2018-01-01 00:00:00';",
+    "status": "pass"
+  },
+  {
+    "id": 16,
+    "difficulty": "medium",
+    "question": "Which 5 states have the most customers, and how many?",
+    "generated_sql": "SELECT c_st, count(*) FROM t_cust GROUP BY c_st ORDER BY count(*) DESC LIMIT 5",
+    "status": "pass"
+  },
+  {
+    "id": 17,
+    "difficulty": "medium",
+    "question": "What are the top 5 product categories by number of items sold? Use English category names.",
+    "generated_sql": "SELECT T2.cat_en \nFROM t_itm AS T1 \nJOIN t_prod AS T3 ON T1.pid = T3.pid \nJOIN t_cat AS T2 ON T3.cat = T2.cat \nGROUP BY T2.cat_en \nORDER BY COUNT(*) DESC \nLIMIT 5;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 18,
+    "difficulty": "medium",
+    "question": "What is the total item sales value (sum of item prices) for delivered orders?",
+    "generated_sql": "SELECT sum(T1.amt) FROM t_itm AS T1 INNER JOIN t_ord AS T2 ON T1.oid = T2.oid WHERE T2.st = 'Delivered'",
+    "status": "wrong_result"
+  },
+  {
+    "id": 19,
+    "difficulty": "medium",
+    "question": "How many distinct orders were paid with each payment type?",
+    "generated_sql": "SELECT ptype, count(DISTINCT oid) FROM t_pay GROUP BY ptype",
+    "status": "pass"
+  },
+  {
+    "id": 20,
+    "difficulty": "medium",
+    "question": "Who are the top 5 sellers by total item sales value?",
+    "generated_sql": "SELECT sid FROM t_itm GROUP BY sid ORDER BY SUM(amt) DESC LIMIT 5",
+    "status": "wrong_result"
+  },
+  {
+    "id": 21,
+    "difficulty": "medium",
+    "question": "What is the average review score by customer state, highest first?",
+    "generated_sql": "SELECT c.c_st, avg(r.score) FROM t_cust c JOIN t_ord o ON c.cid = o.cid JOIN t_rev r ON o.oid = r.oid GROUP BY c.c_st ORDER BY avg(r.score) DESC",
+    "status": "pass"
+  },
+  {
+    "id": 22,
+    "difficulty": "medium",
+    "question": "Which 5 product categories (English names) have the highest average item price?",
+    "generated_sql": "SELECT T1.cat_en \nFROM t_cat AS T1 \nJOIN t_prod AS T2 ON T1.cat = T2.cat \nJOIN t_itm AS T3 ON T2.pid = T3.pid \nGROUP BY T1.cat_en \nORDER BY AVG(T3.amt) DESC \nLIMIT 5",
+    "status": "wrong_result"
+  },
+  {
+    "id": 23,
+    "difficulty": "medium",
+    "question": "How many orders were placed in each month of 2017?",
+    "generated_sql": "SELECT \n    EXTRACT(MONTH FROM ts1) AS month, \n    COUNT(*) AS order_count \nFROM \n    t_ord \nWHERE \n    EXTRACT(YEAR FROM ts1) = 2017 \nGROUP BY \n    EXTRACT(MONTH FROM ts1) \nORDER BY \n    month;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 24,
+    "difficulty": "medium",
+    "question": "Which 3 states have the most sellers?",
+    "generated_sql": "SELECT s_st FROM t_sel GROUP BY s_st ORDER BY count(sid) DESC LIMIT 3;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 25,
+    "difficulty": "medium",
+    "question": "Which 5 customer states have the highest average freight value per item?",
+    "generated_sql": "SELECT c.c_st\nFROM t_cust c\nJOIN t_ord o ON c.cid = o.cid\nJOIN t_itm i ON o.oid = i.oid\nGROUP BY c.c_st\nORDER BY AVG(i.fv) DESC\nLIMIT 5;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 26,
+    "difficulty": "medium",
+    "question": "How many orders contain more than one item?",
+    "generated_sql": "SELECT count(*) FROM (SELECT oid FROM t_itm GROUP BY oid HAVING count(seq) > 1) t;",
+    "status": "pass"
+  },
+  {
+    "id": 27,
+    "difficulty": "medium",
+    "question": "What is the average payment value for each payment type?",
+    "generated_sql": "SELECT ptype, AVG(val) FROM t_pay GROUP BY ptype",
+    "status": "pass"
+  },
+  {
+    "id": 28,
+    "difficulty": "medium",
+    "question": "Which 5 customer states have the most delivered orders?",
+    "generated_sql": "SELECT T1.c_st FROM t_cust AS T1 INNER JOIN t_ord AS T2 ON T1.cid = T2.cid WHERE T2.st = 'Delivered' GROUP BY T1.c_st ORDER BY count(T2.oid) DESC LIMIT 5",
+    "status": "wrong_result"
+  },
+  {
+    "id": 29,
+    "difficulty": "medium",
+    "question": "Which 5 product categories (English names) have the most distinct products?",
+    "generated_sql": "SELECT T1.cat_en FROM t_cat AS T1 INNER JOIN t_prod AS T2 ON T1.cat = T2.cat GROUP BY T1.cat_en ORDER BY count(DISTINCT T2.pid) DESC LIMIT 5",
+    "status": "wrong_result"
+  },
+  {
+    "id": 30,
+    "difficulty": "medium",
+    "question": "What is the total payment value across all payments?",
+    "generated_sql": "SELECT sum(val) FROM t_pay;",
+    "status": "pass"
+  },
+  {
+    "id": 31,
+    "difficulty": "medium",
+    "question": "What is the average number of items per order?",
+    "generated_sql": "SELECT avg(item_count) FROM (SELECT count(seq) AS item_count FROM t_itm GROUP BY oid) sub;",
+    "status": "pass"
+  },
+  {
+    "id": 32,
+    "difficulty": "medium",
+    "question": "Which payment type has the highest total payment value?",
+    "generated_sql": "SELECT ptype FROM t_pay GROUP BY ptype ORDER BY sum(val) DESC LIMIT 1;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 33,
+    "difficulty": "medium",
+    "question": "How many unique customers placed more than one order?",
+    "generated_sql": "SELECT count(*) FROM (SELECT cid FROM t_ord GROUP BY cid HAVING count(oid) > 1) t",
+    "status": "wrong_result"
+  },
+  {
+    "id": 34,
+    "difficulty": "medium",
+    "question": "Which 5 cities have the most customers?",
+    "generated_sql": "SELECT city\nFROM t_cust\nWHERE city IS NOT NULL\nGROUP BY city\nORDER BY count(*) DESC\nLIMIT 5;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 35,
+    "difficulty": "medium",
+    "question": "What is the total freight value for orders placed in 2018?",
+    "generated_sql": "SELECT SUM(t_itm.fv) FROM t_itm JOIN t_ord ON t_itm.oid = t_ord.oid WHERE EXTRACT(YEAR FROM t_ord.ts1) = 2018;",
+    "status": "pass"
+  },
+  {
+    "id": 36,
+    "difficulty": "hard",
+    "question": "What is the average delivery time in days (purchase to customer delivery) for delivered orders, by customer state? Show the 5 slowest states.",
+    "generated_sql": "SELECT \n    c.c_st, \n    AVG(EXTRACT(EPOCH FROM (o.ts5 - o.ts1)) / 86400) AS avg_delivery_days\nFROM t_ord o\nJOIN t_cust c ON o.cid = c.cid\nWHERE o.st = 'Complete' AND o.ts1 IS NOT NULL AND o.ts5 IS NOT NULL\nGROUP BY c.c_st\nORDER BY avg_delivery_days DESC\nLIMIT 5;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 37,
+    "difficulty": "hard",
+    "question": "What percentage of delivered orders arrived later than the estimated delivery date?",
+    "generated_sql": "SELECT \n  (SUM(CASE WHEN ts4 > ts2 THEN 1 ELSE 0 end)::float / COUNT(*)) * 100 \nFROM t_ord \nWHERE st = 'Delivery';",
+    "status": "wrong_result"
+  },
+  {
+    "id": 38,
+    "difficulty": "hard",
+    "question": "For delivered orders in 2017, what was the item sales revenue each month and the change versus the previous month?",
+    "generated_sql": "WITH monthly_sales AS (\n    SELECT \n        DATE_TRUNC('month', i.dt)::date AS month,\n        SUM(i.amt) AS sales\n    FROM t_ord o\n    JOIN t_itm i ON o.oid = i.oid\n    WHERE o.st = 'Delivered'\n      AND i.dt >= '2017-01-01'::timestamp\n      AND i.dt < '2018-01-01'::timestamp\n    GROUP BY DATE_TRUNC('month', i.dt)\n)\nSELECT \n    month,\n    sales,\n    sales - LAG(sales) OVER (ORDER BY month) AS change_vs_prev_month\nFROM monthly_sales\nORDER BY month;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 39,
+    "difficulty": "hard",
+    "question": "Who is the top seller by total item sales value in each seller state?",
+    "generated_sql": "SELECT s_st, sid, total_sales\nFROM (\n    SELECT \n        sel.s_st,\n        itm.sid,\n        SUM(itm.amt) AS total_sales,\n        ROW_NUMBER() OVER (PARTITION BY sel.s_st ORDER BY SUM(itm.amt) DESC) as rn\n    FROM t_itm itm\n    JOIN t_sel sel ON itm.sid = sel.sid\n    GROUP BY sel.s_st, itm.sid\n) ranked\nWHERE rn = 1;",
+    "status": "pass"
+  },
+  {
+    "id": 40,
+    "difficulty": "hard",
+    "question": "How many unique customers have spent more than 1000 in total payment value?",
+    "generated_sql": "SELECT count(DISTINCT o.cid) \nFROM t_ord o \nJOIN t_pay p ON o.oid = p.oid \nGROUP BY o.cid \nHAVING sum(p.val) > 1000",
+    "status": "wrong_result"
+  },
+  {
+    "id": 41,
+    "difficulty": "hard",
+    "question": "Which month had the highest number of orders placed, and how many?",
+    "generated_sql": "SELECT \n    TO_CHAR(ts1, 'YYYY-MM') AS month,\n    COUNT(oid) AS order_count\nFROM t_ord\nWHERE ts1 IS NOT NULL\nGROUP BY TO_CHAR(ts1, 'YYYY-MM')\nORDER BY order_count DESC\nLIMIT 1;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 42,
+    "difficulty": "hard",
+    "question": "What is the average total payment value per order?",
+    "generated_sql": "SELECT AVG(total_val) FROM (SELECT oid, SUM(val) AS total_val FROM t_pay GROUP BY oid) AS order_payments;",
+    "status": "pass"
+  },
+  {
+    "id": 43,
+    "difficulty": "hard",
+    "question": "What percentage of orders had at least one credit card payment?",
+    "generated_sql": "SELECT \n    ROUND(\n        COUNT(DISTINCT CASE WHEN p.ptype = 'CC' THEN o.oid END) * 100.0 / COUNT(DISTINCT o.oid), \n        2\n    ) AS percentage\nFROM t_ord o\nLEFT JOIN t_pay p ON o.oid = p.oid;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 44,
+    "difficulty": "hard",
+    "question": "Which product categories (English names) have an average review score below 3.5, counting only categories with at least 100 reviews?",
+    "generated_sql": "SELECT c.cat_en\nFROM t_rev r\nJOIN t_itm i ON r.oid = i.oid\nJOIN t_prod p ON i.pid = p.pid\nJOIN t_cat c ON p.cat = c.cat\nGROUP BY c.cat_en\nHAVING COUNT(r.rid) >= 100 AND AVG(r.score) < 3.5;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 45,
+    "difficulty": "hard",
+    "question": "Show the number of orders per month and the running total of orders over time.",
+    "generated_sql": "SELECT \n    TO_CHAR(ts1, 'YYYY-MM') AS month,\n    COUNT(oid) AS orders_count,\n    SUM(COUNT(oid)) OVER (ORDER BY TO_CHAR(ts1, 'YYYY-MM')) AS running_total\nFROM t_ord\nWHERE ts1 IS NOT NULL\nGROUP BY TO_CHAR(ts1, 'YYYY-MM')\nORDER BY month;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 46,
+    "difficulty": "hard",
+    "question": "How many sellers have sold items from at least 5 different product categories?",
+    "generated_sql": "SELECT count(*) FROM (SELECT T1.sid FROM t_itm AS T1 INNER JOIN t_prod AS T2 ON T1.pid = T2.pid GROUP BY T1.sid HAVING count(DISTINCT T2.cat) >= 5) AS T;",
+    "status": "pass"
+  },
+  {
+    "id": 47,
+    "difficulty": "hard",
+    "question": "How many delivered orders arrived at least 10 days after the estimated delivery date?",
+    "generated_sql": "SELECT count(*) FROM t_ord WHERE ts5 IS NOT NULL AND ts5 >= ts4 + INTERVAL '10 day';",
+    "status": "wrong_result"
+  },
+  {
+    "id": 48,
+    "difficulty": "hard",
+    "question": "What share of all orders does each of the top 5 customer states account for, as a percentage?",
+    "generated_sql": "SELECT \n    c.c_st AS state,\n    ROUND(COUNT(DISTINCT o.oid) * 100.0 / (SELECT COUNT(DISTINCT oid) FROM t_ord), 4) AS order_share_percentage\nFROM t_ord o\nJOIN t_cust c ON o.cid = c.cid\nWHERE c.c_st IS NOT NULL\nGROUP BY c.c_st\nORDER BY order_share_percentage DESC\nLIMIT 5;",
+    "status": "pass"
+  },
+  {
+    "id": 49,
+    "difficulty": "hard",
+    "question": "How many unique customers placed orders in both 2017 and 2018?",
+    "generated_sql": "SELECT count(DISTINCT c1.cid) \nFROM t_ord c1 \nJOIN t_ord c2 ON c1.cid = c2.cid \nWHERE extract(year FROM c1.ts1) = 2017 \n  AND extract(year FROM c2.ts1) = 2018",
+    "status": "wrong_result"
+  },
+  {
+    "id": 50,
+    "difficulty": "hard",
+    "question": "How many delivered orders were both late (after the estimated date) and received a 1-star review?",
+    "generated_sql": "SELECT count(DISTINCT o.oid) \nFROM t_ord o\nJOIN t_rev r ON o.oid = r.oid\nJOIN t_itm i ON o.oid = i.oid\nWHERE o.st = 'Delivered'\n  AND o.ts4 > i.dt\n  AND r.score = 1",
+    "status": "wrong_result"
+  },
+  {
+    "id": 51,
+    "difficulty": "tricky",
+    "question": "What was our revenue last month?",
+    "status": "skipped"
+  },
+  {
+    "id": 52,
+    "difficulty": "tricky",
+    "question": "How many orders did we get yesterday?",
+    "status": "skipped"
+  },
+  {
+    "id": 53,
+    "difficulty": "tricky",
+    "question": "What is the total revenue including shipping for delivered orders?",
+    "generated_sql": "SELECT sum(t_itm.amt + t_itm.fv) FROM t_ord JOIN t_itm ON t_ord.oid = t_itm.oid WHERE t_ord.st = 'Delivered';",
+    "status": "wrong_result"
+  },
+  {
+    "id": 54,
+    "difficulty": "tricky",
+    "question": "On average, how many orders does each unique customer place?",
+    "generated_sql": "SELECT AVG(order_count) FROM (SELECT cid, COUNT(oid) AS order_count FROM t_ord GROUP BY cid) t;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 55,
+    "difficulty": "tricky",
+    "question": "How many items were sold in orders that were not canceled?",
+    "generated_sql": "SELECT count(*) FROM t_itm AS T1 INNER JOIN t_ord AS T2 ON T1.oid = T2.oid WHERE T2.st <> 'Cancelled'",
+    "status": "wrong_result"
+  },
+  {
+    "id": 56,
+    "difficulty": "tricky",
+    "question": "Which product category sells the most, by number of items? Use the English name.",
+    "generated_sql": "SELECT T1.cat_en \nFROM t_cat AS T1 \nJOIN t_prod AS T2 ON T1.cat = T2.cat \nJOIN t_itm AS T3 ON T2.pid = T3.pid \nGROUP BY T1.cat_en \nORDER BY COUNT(T3.pid) DESC \nLIMIT 1;",
+    "status": "wrong_result"
+  },
+  {
+    "id": 57,
+    "difficulty": "tricky",
+    "question": "How many orders have a status other than delivered?",
+    "generated_sql": "SELECT count(oid) FROM t_ord WHERE st <> 'delivered'",
+    "status": "pass"
+  },
+  {
+    "id": 58,
+    "difficulty": "tricky",
+    "question": "What is the average price of a product sold?",
+    "generated_sql": "SELECT avg(amt) FROM t_itm;",
+    "status": "pass"
+  },
+  {
+    "id": 59,
+    "difficulty": "tricky",
+    "question": "How many customers are in the city of Sao Paulo?",
+    "generated_sql": "SELECT count(*) FROM t_cust WHERE city = 'Sao Paulo';",
+    "status": "wrong_result"
+  },
+  {
+    "id": 60,
+    "difficulty": "tricky",
+    "question": "How many orders were delivered to customers in December 2017?",
+    "generated_sql": "SELECT count(DISTINCT T1.oid) FROM t_ord AS T1 INNER JOIN t_cust AS T2 ON T1.cid = T2.cid WHERE T1.ts5 >= '2017-12-01 00:00:00' AND T1.ts5 < '2018-01-01 00:00:00'",
+    "status": "wrong_result"
+  }
+]
