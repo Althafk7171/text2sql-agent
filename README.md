@@ -1,6 +1,6 @@
 # Text-to-SQL Agent with an Evaluation Harness
 
-A natural language to SQL assistant over a Postgres database, built around measurement. The app is small. The main work is the 68-question benchmark, the scoring, and the analysis of what the model gets wrong.
+A natural language to SQL assistant over a Postgres database, built around measurement. The app is small. The main work is the 58-question benchmark and 10-question held-out set, the scoring, and the analysis of what the model gets wrong.
 
 ![App screenshot](screenshots/app_result.png)
 
@@ -45,6 +45,10 @@ Renaming tables and columns alone dropped accuracy from 96.6% to 70.7%.
 | Ambiguous question | 2 | "How many customers are from SP?" The agent counted unique people (40,302) and the reference counts customer rows (41,746). Both readings are defensible. I left it as a failure. |
 | Run to run variation | 21, 59 | Same prompt, different result. |
 
+Questions like "What was our revenue last month?" have nothing to answer from, because the data ends in 2018. The agent writes a query on `current_date` and returns an empty result instead of saying so. I left the two questions of this type out of the score, because the agent cannot ask for clarification.
+
+![Known failure: revenue last month](screenshots/known_failure.png)
+
 A sanity check that rejects percentages above 100 would have caught question 108. I did not add it, because I would be tuning on the held-out set.
 
 ## Guardrails
@@ -56,6 +60,10 @@ A sanity check that rejects percentages above 100 would have caught question 108
 - Daily query cap in the app
 
 `test_guardrails.py` checks that `DROP`, `DELETE`, a two-statement query, a read from another schema, and `pg_sleep(60)` are all stopped.
+
+Queries the validator rejects are refused, not retried. An earlier version retried them, and the model rewrote a blocked `DELETE` as a harmless `SELECT` that echoed the error text, which the log counted as a success.
+
+![Blocked destructive query](screenshots/guardrails.png)
 
 ## Query log
 
